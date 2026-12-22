@@ -193,6 +193,16 @@ footer .c{margin-inline-start:auto;opacity:.7}
 .dtab:hover{border-color:var(--sasco-teal)}
 .dtab.on{border-color:var(--sasco-teal);background:rgba(0,175,170,.07);box-shadow:inset 0 0 0 1px var(--sasco-teal)}
 .dtab.on .ic{background:linear-gradient(135deg,var(--sasco-blue),var(--sasco-teal));color:#fff}
+a.dtab{text-decoration:none}
+#deptHero,#deptView{display:none}
+body.indept #deptHero,body.indept #deptView{display:block}
+body.indept .hero .sub,body.indept .hero .search,body.indept #quick,body.indept #accounts,body.indept main .gap{display:none}
+#deptHero h1{margin:14px 0 6px;font-size:32px;font-weight:700}
+#deptHero p{margin:0;opacity:.85;font-size:15px}
+.back{display:inline-flex;align-items:center;gap:6px;color:#fff;opacity:.9;font-weight:600;font-size:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 14px 6px 12px}
+.back:hover{opacity:1;background:rgba(255,255,255,.2)}
+.back svg{width:16px;height:16px;transform:scaleX(-1)}
+html[dir=ltr] .back svg{transform:none}
 .fgrp h3{margin:16px 0 10px;font-size:14px;font-weight:700;color:var(--sasco-deep)}
 .fgrp:first-child h3{margin-top:0}
 .flist{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -264,6 +274,7 @@ footer .c{margin-inline-start:auto;opacity:.7}
 
 <section class="hero">
   <div class="wrap">
+    <div id="deptHero"><a class="back" href="#"><svg class="i"><use href="#arrow"/></svg><span data-t="back">الرجوع للرئيسية</span></a><h1 id="deptName"></h1></div>
     <p class="sub" data-t="sub">كل ما تحتاجه من أدلة ونماذج وروابط في مكان واحد</p>
     <div class="search" role="search">
       <svg class="i ic"><use href="#search"/></svg>
@@ -280,6 +291,9 @@ footer .c{margin-inline-start:auto;opacity:.7}
     <section class="card" id="quick">
       <div class="sec-h"><h2 data-t="quick">الخدمات والملفات</h2></div>
       <div class="dtabs" id="deptTabs"></div>
+    </section>
+
+    <section class="card" id="deptView">
       <div id="deptPanel"></div>
     </section>
 
@@ -317,8 +331,8 @@ const logo = n => LOGOS[String(n||'').trim()] || '';
 
 /* ===== النصوص باللغتين ===== */
 const T = {
-  ar:{portal:'بوابة الموظف',navQuick:'الخدمات والملفات',navNews:'الأخبار',navDepts:'الإدارات',navFiles:'الملفات',sub:'كل ما تحتاجه من أدلة ونماذج وروابط في مكان واحد',searchPh:'ابحث عن نموذج، دليل، أو ملف...',searchBtn:'بحث',popular:'الأكثر بحثاً:',quick:'الخدمات والملفات',news:'آخر الأخبار',all:'عرض الكل',helpT:'تحتاج مساعدة تقنية؟',helpP:'ارفع تذكرة دعم فني وتابع حالتها خطوة بخطوة.',helpB:'بوابة الدعم الفني',companies:'شركات المجموعة',depts:'الإدارات',files:'أحدث الملفات',filesAll:'مركز الملفات',fName:'الملف',fDept:'الإدارة',fCo:'الشركة',fMod:'آخر تحديث',accounts:'حساباتنا الرسمية',site:'الموقع الإلكتروني',sp:'موقع SharePoint',internal:'للاستخدام الداخلي فقط · إدارة التسويق',demo:'عرض تجريبي: البيانات الحية تظهر عند تشغيل الصفحة داخل SharePoint',noRes:'ما لقينا نتائج. جرّب كلمة ثانية.',noNews:'لا توجد أخبار منشورة بعد.',morning:'صباح الخير',evening:'مساء الخير',hello:'مرحباً',lang:'English',noSite:'لا يوجد موقع',item:'عنصر',items:'عناصر',services:'خدمات',general:'ملفات عامة',noFiles:'لا توجد ملفات في هذه الإدارة بعد.',dlHint:'اضغط للتحميل'},
-  en:{portal:'Employee Portal',navQuick:'Services & Files',navNews:'News',navDepts:'Departments',navFiles:'Files',sub:'Guides, forms and links — all in one place',searchPh:'Search for a form, guide or file...',searchBtn:'Search',popular:'Popular:',quick:'Services & Files',news:'Latest News',all:'View all',helpT:'Need IT help?',helpP:'Submit a support ticket and track it step by step.',helpB:'IT Helpdesk',companies:'Group Companies',depts:'Departments',files:'Latest Files',filesAll:'Files Center',fName:'File',fDept:'Department',fCo:'Company',fMod:'Updated',accounts:'Our Official Accounts',site:'Website',sp:'SharePoint site',internal:'Internal use only · Marketing',demo:'Demo mode: live data appears when the page runs inside SharePoint',noRes:'No results. Try another word.',noNews:'No news published yet.',morning:'Good morning',evening:'Good evening',hello:'Hello',lang:'العربية',noSite:'No website',item:'item',items:'items',services:'Services',general:'General files',noFiles:'No files in this department yet.',dlHint:'Click to download'}
+  ar:{portal:'بوابة الموظف',navQuick:'الخدمات والملفات',navNews:'الأخبار',navDepts:'الإدارات',navFiles:'الملفات',sub:'كل ما تحتاجه من أدلة ونماذج وروابط في مكان واحد',searchPh:'ابحث عن نموذج، دليل، أو ملف...',searchBtn:'بحث',popular:'الأكثر بحثاً:',quick:'الخدمات والملفات',news:'آخر الأخبار',all:'عرض الكل',helpT:'تحتاج مساعدة تقنية؟',helpP:'ارفع تذكرة دعم فني وتابع حالتها خطوة بخطوة.',helpB:'بوابة الدعم الفني',companies:'شركات المجموعة',depts:'الإدارات',files:'أحدث الملفات',filesAll:'مركز الملفات',fName:'الملف',fDept:'الإدارة',fCo:'الشركة',fMod:'آخر تحديث',accounts:'حساباتنا الرسمية',site:'الموقع الإلكتروني',sp:'موقع SharePoint',internal:'للاستخدام الداخلي فقط · إدارة التسويق',demo:'عرض تجريبي: البيانات الحية تظهر عند تشغيل الصفحة داخل SharePoint',noRes:'ما لقينا نتائج. جرّب كلمة ثانية.',noNews:'لا توجد أخبار منشورة بعد.',morning:'صباح الخير',evening:'مساء الخير',hello:'مرحباً',lang:'English',noSite:'لا يوجد موقع',item:'عنصر',items:'عناصر',services:'خدمات',general:'ملفات عامة',noFiles:'لا توجد ملفات في هذه الإدارة بعد.',dlHint:'اضغط للتحميل',back:'الرجوع للرئيسية'},
+  en:{portal:'Employee Portal',navQuick:'Services & Files',navNews:'News',navDepts:'Departments',navFiles:'Files',sub:'Guides, forms and links — all in one place',searchPh:'Search for a form, guide or file...',searchBtn:'Search',popular:'Popular:',quick:'Services & Files',news:'Latest News',all:'View all',helpT:'Need IT help?',helpP:'Submit a support ticket and track it step by step.',helpB:'IT Helpdesk',companies:'Group Companies',depts:'Departments',files:'Latest Files',filesAll:'Files Center',fName:'File',fDept:'Department',fCo:'Company',fMod:'Updated',accounts:'Our Official Accounts',site:'Website',sp:'SharePoint site',internal:'Internal use only · Marketing',demo:'Demo mode: live data appears when the page runs inside SharePoint',noRes:'No results. Try another word.',noNews:'No news published yet.',morning:'Good morning',evening:'Good evening',hello:'Hello',lang:'العربية',noSite:'No website',item:'item',items:'items',services:'Services',general:'General files',noFiles:'No files in this department yet.',dlHint:'Click to download',back:'Back to home'}
 };
 let LANG = localStorage.getItem('portalLang') || 'ar';
 
@@ -445,14 +459,22 @@ const DEPTS = [
 ];
 const EXT_C = {pdf:'#d64545',doc:'#2b6cb0',docx:'#2b6cb0',xls:'#1f8a4c',xlsx:'#1f8a4c',ppt:'#d9661f',pptx:'#d9661f',ai:'#e8890c',ttf:'#6b5bd2',otf:'#6b5bd2'};
 const svcDep = x => x.dep || (/helpdesk/i.test(x.u) ? 'تقنية المعلومات' : /workspace\.sasco\.com\.sa\/marketing/i.test(x.u) ? 'التسويق' : '');
-let CUR = DEPTS[0].k;
+const svcList = d => d.links.filter(x => (x.s === 'quick' || x.s === 'الوصول السريع') && !/\/FilesCenter\//i.test(x.u) && svcDep(x));
+const deptCount = (d,k) => d.files.filter(f => f.dep === k).length + svcList(d).filter(x => svcDep(x) === k).length;
+const cntTxt = n => `${n} ${tx(n === 1 ? 'item' : 'items')}`;
 function renderDepts(){
   const d = DATA;
-  const svc = d.links.filter(x => (x.s === 'quick' || x.s === 'الوصول السريع') && !/\/FilesCenter\//i.test(x.u) && svcDep(x));
-  const cnt = k => d.files.filter(f => f.dep === k).length + svc.filter(x => svcDep(x) === k).length;
-  $('#deptTabs').innerHTML = DEPTS.map(x => `<button type="button" class="dtab${x.k === CUR ? ' on' : ''}" data-k="${esc(x.k)}" aria-pressed="${x.k === CUR}"><span class="ic">${ic(x.i)}</span>${esc(L(x.k,x.e))}<small>${cnt(x.k)} ${tx(cnt(x.k) === 1 ? 'item' : 'items')}</small></button>`).join('');
-  document.querySelectorAll('.dtab').forEach(b => b.onclick = () => { CUR = b.dataset.k; renderDepts(); });
-  const links = svc.filter(x => svcDep(x) === CUR);
+  $('#deptTabs').innerHTML = DEPTS.map((x,i) => `<a class="dtab" href="#dept-${i}"><span class="ic">${ic(x.i)}</span>${esc(L(x.k,x.e))}</a>`).join('');
+  route();
+}
+function route(){
+  const m = /^#dept-(\d+)$/.exec(location.hash); const dep = m && DEPTS[+m[1]];
+  document.body.classList.toggle('indept', !!dep);
+  if(!dep){ document.title = tx('portal'); return; }
+  const d = DATA, CUR = dep.k;
+  $('#deptName').textContent = L(dep.k, dep.e);
+  document.title = L(dep.k, dep.e) + ' | ' + tx('portal');
+  const links = svcList(d).filter(x => svcDep(x) === CUR);
   const files = d.files.filter(f => f.dep === CUR);
   const groups = {};
   files.forEach(f => (groups[f.sub] = groups[f.sub] || []).push(f));
@@ -464,7 +486,7 @@ function renderDepts(){
   keys.forEach(k => { h += `<div class="fgrp"><h3>${esc(k || tx('general'))}</h3><div class="flist">${groups[k].map(fileRow).join('')}</div></div>`; });
   $('#deptPanel').innerHTML = h || `<div class="fempty">${esc(tx('noFiles'))}</div>`;
 }
-
+window.addEventListener('hashchange', () => { route(); window.scrollTo(0,0); });
 function render(){
   const d = DATA;
   document.documentElement.lang = LANG;
@@ -492,7 +514,7 @@ let st;
 async function doSearch(){
   const q = $('#q').value.trim(); const box = $('#results');
   if(q.length < 2){ box.classList.remove('show'); return; }
-  const local = [...DATA.links.map(x => ({t:L(x.t,x.e), u:x.u, i:x.i, k:x.t + ' ' + x.e})), ...DATA.files.map(f => ({t:f.n, u:f.u, i:'file', k:f.n + ' ' + f.dep}))]
+  const local = [...DATA.links.map(x => ({t:L(x.t,x.e), u:x.u, i:x.i, k:x.t + ' ' + x.e})), ...DATA.files.map(f => { const i = DEPTS.findIndex(x => x.k === f.dep); return {t:f.n, u:'#dept-' + i, id:f.p, sm:L(f.dep, (DEPTS[i]||{}).e), i:'file', k:f.n + ' ' + f.dep}; })]
     .filter(x => x.k.toLowerCase().includes(q.toLowerCase())).slice(0,6);
   let remote = [];
   if(LIVE){
@@ -503,9 +525,10 @@ async function doSearch(){
   }
   const host = 'https://' + new URL(CONFIG.site).hostname;
   const key = u => { try { return decodeURI(u).replace(/^https?:\/\/[^/]+/,'').replace(/\?.*$/,'').toLowerCase(); } catch(e){ return u; } };
-  const seen = new Set(); const all = [...local, ...remote].filter(x => x.u && !seen.has(key(x.u)) && seen.add(key(x.u))).map(x => ({...x, u: x.u.startsWith('/') ? host + x.u : x.u})).slice(0,8);
-  box.innerHTML = all.length ? all.map(x => `<a href="${esc(x.u)}"${tgt(x.u)}>${ic(x.i)}<span>${esc(x.t)}<small>${esc(decodeURI(x.u).replace(/^https?:\/\/[^/]+/,'').slice(0,70))}</small></span></a>`).join('') : `<div class="empty">${esc(tx('noRes'))}</div>`;
+  const seen = new Set(); const all = [...local, ...remote].filter(x => x.u && !seen.has(key(x.id || x.u)) && seen.add(key(x.id || x.u))).map(x => ({...x, u: x.u.startsWith('/') ? host + x.u : x.u})).slice(0,8);
+  box.innerHTML = all.length ? all.map(x => `<a href="${esc(x.u)}"${tgt(x.u)}>${ic(x.i)}<span>${esc(x.t)}<small>${esc(x.sm || decodeURI(x.u).replace(/^https?:\/\/[^/]+/,'').slice(0,70))}</small></span></a>`).join('') : `<div class="empty">${esc(tx('noRes'))}</div>`;
   box.classList.add('show');
+  box.querySelectorAll('a[href^="#dept-"]').forEach(a => a.addEventListener('click', () => { box.classList.remove('show'); $('#q').value = ''; }));
 }
 $('#q').addEventListener('input', () => { clearTimeout(st); st = setTimeout(doSearch, 250); });
 $('#q').addEventListener('keydown', e => { if(e.key === 'Enter'){ const a = $('#results a'); if(a) a.click(); else doSearch(); } if(e.key === 'Escape') $('#results').classList.remove('show'); });
