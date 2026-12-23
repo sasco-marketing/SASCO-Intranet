@@ -212,6 +212,13 @@ html[dir=ltr] .back svg{transform:none}
 .fi.soon:hover{border-color:var(--line);background:#fafcfd}
 .fi.soon .ext{background:#e8eef2;color:var(--ink-2)}
 .fi.soon .tag{font-size:12px;font-weight:600;color:var(--ink-2);background:#eef3f6;border-radius:999px;padding:3px 10px;flex-shrink:0;white-space:nowrap}
+.colist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,255px),1fr));gap:14px;align-items:start}
+.cocard{border:1px solid var(--line);border-radius:14px;padding:16px 12px;display:grid;gap:8px;min-width:0}
+.cohead{height:104px;display:grid;place-items:center;text-align:center}
+.cohead img{width:96px;height:96px;object-fit:contain}
+.cohead h3{margin:0;font-size:15px;line-height:1.5;color:var(--sasco-deep)}
+.cocard .fi{padding:9px 10px;gap:10px;font-size:13px}
+.cocard .ext{width:36px;height:36px;font-size:9.5px}
 .fempty{color:var(--ink-2);padding:24px;border:1px dashed var(--line);border-radius:12px;text-align:center}
 @media (max-width:1100px){.dtabs{grid-template-columns:repeat(3,minmax(0,1fr))}.flist{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.dtabs{grid-template-columns:repeat(2,minmax(0,1fr))}.flist{grid-template-columns:minmax(0,1fr)}#deptHero h1{font-size:26px}}
@@ -333,8 +340,8 @@ const logo = n => LOGOS[String(n||'').trim()] || '';
 
 /* ===== النصوص باللغتين ===== */
 const T = {
-  ar:{portal:'Intranet',navQuick:'الخدمات والملفات',navNews:'الأخبار',navDepts:'الإدارات',navFiles:'الملفات',sub:'كل ما تحتاجه من أدلة ونماذج وروابط في مكان واحد',searchPh:'ابحث عن نموذج، دليل، أو ملف...',searchBtn:'بحث',popular:'الأكثر بحثاً:',quick:'الخدمات والملفات',news:'آخر الأخبار',all:'عرض الكل',helpT:'تحتاج مساعدة تقنية؟',helpP:'ارفع تذكرة دعم فني وتابع حالتها خطوة بخطوة.',helpB:'بوابة الدعم الفني',companies:'شركات المجموعة',depts:'الإدارات',files:'أحدث الملفات',filesAll:'مركز الملفات',fName:'الملف',fDept:'الإدارة',fCo:'الشركة',fMod:'آخر تحديث',accounts:'حساباتنا الرسمية',site:'الموقع الإلكتروني',sp:'موقع SharePoint',internal:'للاستخدام الداخلي فقط · إدارة التسويق',demo:'عرض تجريبي: البيانات الحية تظهر عند تشغيل الصفحة داخل SharePoint',noRes:'ما لقينا نتائج. جرّب كلمة ثانية.',noNews:'لا توجد أخبار منشورة بعد.',morning:'صباح الخير',evening:'مساء الخير',hello:'مرحباً',lang:'English',noSite:'لا يوجد موقع',item:'عنصر',items:'عناصر',services:'خدمات',general:'ملفات عامة',noFiles:'لا توجد ملفات في هذه الإدارة بعد.',dlHint:'اضغط للتحميل',back:'الرجوع للرئيسية',soon:'قريباً',soonH:'يُضاف قريباً'},
-  en:{portal:'Intranet',navQuick:'Services & Files',navNews:'News',navDepts:'Departments',navFiles:'Files',sub:'Guides, forms and links — all in one place',searchPh:'Search for a form, guide or file...',searchBtn:'Search',popular:'Popular:',quick:'Services & Files',news:'Latest News',all:'View all',helpT:'Need IT help?',helpP:'Submit a support ticket and track it step by step.',helpB:'IT Helpdesk',companies:'Group Companies',depts:'Departments',files:'Latest Files',filesAll:'Files Center',fName:'File',fDept:'Department',fCo:'Company',fMod:'Updated',accounts:'Our Official Accounts',site:'Website',sp:'SharePoint site',internal:'Internal use only · Marketing',demo:'Demo mode: live data appears when the page runs inside SharePoint',noRes:'No results. Try another word.',noNews:'No news published yet.',morning:'Good morning',evening:'Good evening',hello:'Hello',lang:'العربية',noSite:'No website',item:'item',items:'items',services:'Services',general:'General files',noFiles:'No files in this department yet.',dlHint:'Click to download',back:'Back to home',soon:'Coming soon',soonH:'Coming soon'}
+  ar:{portal:'Intranet',navQuick:'الخدمات والملفات',navNews:'الأخبار',navDepts:'الإدارات',navFiles:'الملفات',sub:'كل ما تحتاجه من أدلة ونماذج وروابط في مكان واحد',searchPh:'ابحث عن نموذج، دليل، أو ملف...',searchBtn:'بحث',popular:'الأكثر بحثاً:',quick:'الخدمات والملفات',news:'آخر الأخبار',all:'عرض الكل',helpT:'تحتاج مساعدة تقنية؟',helpP:'ارفع تذكرة دعم فني وتابع حالتها خطوة بخطوة.',helpB:'بوابة الدعم الفني',companies:'شركات المجموعة',depts:'الإدارات',files:'أحدث الملفات',filesAll:'مركز الملفات',fName:'الملف',fDept:'الإدارة',fCo:'الشركة',fMod:'آخر تحديث',accounts:'حساباتنا الرسمية',site:'الموقع الإلكتروني',sp:'موقع SharePoint',internal:'للاستخدام الداخلي فقط · إدارة التسويق',demo:'عرض تجريبي: البيانات الحية تظهر عند تشغيل الصفحة داخل SharePoint',noRes:'ما لقينا نتائج. جرّب كلمة ثانية.',noNews:'لا توجد أخبار منشورة بعد.',morning:'صباح الخير',evening:'مساء الخير',hello:'مرحباً',lang:'English',noSite:'لا يوجد موقع',item:'عنصر',items:'عناصر',services:'خدمات',general:'ملفات عامة',noFiles:'لا توجد ملفات في هذه الإدارة بعد.',dlHint:'اضغط للتحميل',backTo:'الرجوع إلى',catsH:'التصنيفات',back:'الرجوع للرئيسية',soon:'قريباً',soonH:'يُضاف قريباً'},
+  en:{portal:'Intranet',navQuick:'Services & Files',navNews:'News',navDepts:'Departments',navFiles:'Files',sub:'Guides, forms and links — all in one place',searchPh:'Search for a form, guide or file...',searchBtn:'Search',popular:'Popular:',quick:'Services & Files',news:'Latest News',all:'View all',helpT:'Need IT help?',helpP:'Submit a support ticket and track it step by step.',helpB:'IT Helpdesk',companies:'Group Companies',depts:'Departments',files:'Latest Files',filesAll:'Files Center',fName:'File',fDept:'Department',fCo:'Company',fMod:'Updated',accounts:'Our Official Accounts',site:'Website',sp:'SharePoint site',internal:'Internal use only · Marketing',demo:'Demo mode: live data appears when the page runs inside SharePoint',noRes:'No results. Try another word.',noNews:'No news published yet.',morning:'Good morning',evening:'Good evening',hello:'Hello',lang:'العربية',noSite:'No website',item:'item',items:'items',services:'Services',general:'General files',noFiles:'No files in this department yet.',dlHint:'Click to download',backTo:'Back to',catsH:'Categories',back:'Back to home',soon:'Coming soon',soonH:'Coming soon'}
 };
 let LANG = localStorage.getItem('portalLang') || 'ar';
 
@@ -481,13 +488,51 @@ function renderDepts(){
   $('#deptTabs').innerHTML = DEPTS.map((x,i) => `<a class="dtab" href="#dept-${i}"><span class="ic">${ic(x.i)}</span>${esc(L(x.n || x.k,x.e))}</a>`).join('');
   route();
 }
+// التصنيف = المجلد الأول داخل الإدارة، والشركة من اسم المجلد أو اسم الملف
+const CATS = {
+  'الهوية البصرية':{e:'Brand Identity',i:'palette'}, 'الورق الرسمي':{e:'Letterheads',i:'letter'},
+  'قوالب العروض التقديمية':{e:'Presentation Templates',i:'slides'}, 'بروفايل الشركات':{e:'Company Profiles',i:'building'},
+  'صور المباني والمواقع':{e:'Buildings & Sites Photos',i:'image'}, 'المكتب الإعلامي':{e:'Media Office',i:'news'},
+  'آلية رفع الطلبات':{e:'How to Submit Requests',i:'megaphone'}, 'دليل الموظف الجديد':{e:'New Employee Guide',i:'book'},
+  'الهيكل التنظيمي':{e:'Org Chart',i:'org'}, 'نموذج العهدة':{e:'Custody Form',i:'clipboard'},
+  'نماذج طلب الشراء':{e:'Purchase Request Forms',i:'cart'}, 'Fact Sheet':{e:'Fact Sheet',i:'chart'},
+  'About Us':{e:'About Us',i:'file'}, 'خريطة المحطات وفروع نخلة':{e:'Stations & Palm Map',i:'map'},
+  'المواقع الرئيسية للشركات':{e:'Head Office Locations',i:'building'}, 'سياسات أمن المعلومات':{e:'Information Security Policies',i:'shield'}
+};
+const COS = [
+  {k:'ساسكو',e:'SASCO',r:/ساسكو|sasco/i}, {k:'ساتا',e:'SATA',r:/ساتا|\bsata\b/i},
+  {k:'نخلة',e:'Palm',r:/نخلة|\bpalm\b/i}, {k:'أسطول النقل',e:'Ostool Alnaqil',r:/[أا]سطول|ostool/i}
+];
+const catOf = f => f.sub.split(' / ')[0];
+function coOf(f){
+  const dir = f.sub.split(' / ').slice(1).join(' ');
+  for(const s of [dir, f.n]){ const c = COS.find(x => x.r.test(s)); if(c) return c.k; }
+  const m = /شركة\s+(.+)\.[^.]+$/.exec(f.n);
+  return m ? m[1].trim() : '';
+}
+const catsIn = dep => [...new Set(DATA.files.filter(f => f.dep === dep && f.sub).map(catOf))];
+const catHref = (i,c) => `#dept-${i}/${encodeURIComponent(c)}`;
+const fileHref = f => { const i = DEPTS.findIndex(x => x.k === f.dep); return catsIn(f.dep).length > 1 && f.sub ? catHref(i, catOf(f)) : '#dept-' + i; };
+function companyCards(files, row){
+  const by = {}; files.forEach(f => { const c = coOf(f); (by[c] = by[c] || []).push(f); });
+  const rank = c => { const i = COS.findIndex(x => x.k === c); return c === '' ? 99 : i < 0 ? 50 : i; };
+  return `<div class="colist">${Object.keys(by).sort((a,b) => rank(a) - rank(b)).map(c => {
+    const co = COS.find(x => x.k === c), name = c ? L(c, co && co.e) : tx('general');
+    return `<section class="cocard"><div class="cohead">${logo(c) ? `<img src="${logo(c)}" alt="${esc(name)}" title="${esc(name)}">` : `<h3>${esc(name)}</h3>`}</div>${by[c].map(row).join('')}</section>`;
+  }).join('')}</div>`;
+}
 function route(){
-  const m = /^#dept-(\d+)$/.exec(location.hash); const dep = m && DEPTS[+m[1]];
+  const m = /^#dept-(\d+)(?:\/(.+))?$/.exec(location.hash); const dep = m && DEPTS[+m[1]];
   document.body.classList.toggle('indept', !!dep);
   if(!dep){ document.title = tx('portal'); return; }
   const d = DATA, CUR = dep.k;
   $('#deptName').textContent = L(dep.n || dep.k, dep.e);
   document.title = L(dep.n || dep.k, dep.e) + ' | ' + tx('portal');
+  const cats = catsIn(CUR);
+  let cat = ''; try { cat = decodeURIComponent(m[2] || ''); } catch(e){}
+  if(!cats.includes(cat)) cat = '';
+  document.querySelector('.back').href = cat ? '#dept-' + m[1] : '#';
+  document.querySelector('.back span').textContent = cat ? tx('backTo') + ' ' + L(dep.n || dep.k, dep.e) : tx('back');
   const links = svcList(d).filter(x => svcDep(x) === CUR);
   const files = d.files.filter(f => f.dep === CUR);
   const groups = {};
@@ -495,9 +540,19 @@ function route(){
   const keys = Object.keys(groups).sort((a,b) => a.localeCompare(b,'ar'));
   const nm = n => n.replace(/\.[^.]+$/, '').trim();
   const fileRow = f => { const x = ext(f.n); return `<a class="fi" href="${esc(f.u)}" download title="${esc(tx('dlHint'))}"><span class="ext" style="background:${EXT_C[x] || '#64748b'}">${esc(x)}</span><span class="nm">${esc(nm(f.n))}</span><svg class="i dl"><use href="#dl"/></svg></a>`; };
+  if(cat){
+    const cn = L(cat, (CATS[cat]||{}).e);
+    $('#deptName').textContent = cn;
+    document.title = cn + ' | ' + tx('portal');
+    $('#deptPanel').innerHTML = companyCards(files.filter(f => catOf(f) === cat), fileRow);
+    return;
+  }
   let h = '';
   if(links.length) h += `<div class="fgrp"><h3>${esc(tx('services'))}</h3><div class="flist">${links.map(x => `<a class="fi" href="${esc(x.u)}" target="_blank" rel="noopener"><span class="ext" style="background:linear-gradient(135deg,var(--sasco-blue),var(--sasco-teal))">${ic(x.i)}</span><span class="nm">${esc(L(x.t,x.e))}</span><svg class="i dl"><use href="#ext"/></svg></a>`).join('')}</div></div>`;
-  keys.forEach(k => { h += `<div class="fgrp"><h3>${esc(k || tx('general'))}</h3><div class="flist">${groups[k].map(fileRow).join('')}</div></div>`; });
+  if(cats.length > 1){
+    h += `<div class="fgrp"><h3>${esc(tx('catsH'))}</h3><div class="dtabs">${cats.map(c => `<a class="dtab" href="${esc(catHref(m[1], c))}"><span class="ic">${ic((CATS[c]||{}).i || 'folder')}</span>${esc(L(c,(CATS[c]||{}).e))}</a>`).join('')}</div></div>`;
+  }
+  keys.filter(k => cats.length < 2 || !k).forEach(k => { h += `<div class="fgrp"><h3>${esc(k ? k.split(' / ').map(p => L(p,(CATS[p]||{}).e)).join(' / ') : tx('general'))}</h3><div class="flist">${groups[k].map(fileRow).join('')}</div></div>`; });
   const soon = PENDING.filter(x => x.dep === CUR && !files.some(f => f.sub === x.f || f.sub.startsWith(x.f + ' / ')));
   if(soon.length) h += `<div class="fgrp"><h3>${esc(tx('soonH'))}</h3><div class="flist">${soon.map(x => `<div class="fi soon"><span class="ext">${ic('clock')}</span><span class="nm">${esc(L(x.t,x.e))}</span><span class="tag">${esc(tx('soon'))}</span></div>`).join('')}</div></div>`;
   $('#deptPanel').innerHTML = h || `<div class="fempty">${esc(tx('noFiles'))}</div>`;
@@ -527,7 +582,7 @@ let st;
 async function doSearch(){
   const q = $('#q').value.trim(); const box = $('#results');
   if(q.length < 2){ box.classList.remove('show'); return; }
-  const local = [...DATA.links.map(x => ({t:L(x.t,x.e), u:x.u, i:x.i, k:x.t + ' ' + x.e})), ...DATA.files.map(f => { const i = DEPTS.findIndex(x => x.k === f.dep); return {t:f.n, u:'#dept-' + i, id:f.p, sm:L((DEPTS[i]||{}).n || f.dep, (DEPTS[i]||{}).e), i:'file', k:f.n + ' ' + f.dep}; })]
+  const local = [...DATA.links.map(x => ({t:L(x.t,x.e), u:x.u, i:x.i, k:x.t + ' ' + x.e})), ...DATA.files.map(f => { const i = DEPTS.findIndex(x => x.k === f.dep); return {t:f.n, u:fileHref(f), id:f.p, sm:L((DEPTS[i]||{}).n || f.dep, (DEPTS[i]||{}).e), i:'file', k:f.n + ' ' + f.dep}; })]
     .filter(x => x.k.toLowerCase().includes(q.toLowerCase())).slice(0,6);
   let remote = [];
   if(LIVE){
