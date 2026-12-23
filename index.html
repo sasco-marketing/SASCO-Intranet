@@ -346,6 +346,33 @@ let LANG = localStorage.getItem('portalLang') || 'ar';
 
 /* ===== بيانات العرض التجريبي (نفس محتوى الموقع الحالي) ===== */
 const F = p => CONFIG.site + '/FilesCenter/' + encodeURI(p);
+// أسماء العرض بالعربي والإنجليزي حسب اسم الملف بدون الامتداد. اسم الملف نفسه عند التحميل ما يتغير
+const FNAMES = {
+  'Brand guidelines':['دليل الهوية البصرية','Brand Guidelines'],
+  'sasco post':['بوست ساسكو','SASCO Post'],
+  'SATA Brand Guideline':['دليل الهوية البصرية لساتا','SATA Brand Guideline'],
+  'sata -Logo':['شعار ساتا','SATA Logo'],
+  'Ostool Alnaqil Brand Guidelines v5 (3)':['دليل الهوية البصرية لأسطول النقل - الإصدار 5','Ostool Alnaqil Brand Guidelines v5'],
+  'اسطول-بوست':['بوست أسطول النقل','Ostool Alnaqil Post'],
+  'Mini Brand Guideline':['الدليل المختصر للهوية البصرية','Mini Brand Guideline'],
+  'Mini Brand Guideline Report':['تقرير الدليل المختصر للهوية البصرية','Mini Brand Guideline Report'],
+  'New Identity Summary fot C-Store 15092021 copy':['ملخص الهوية الجديدة للمتاجر - 15/09/2021','New Identity Summary for C-Store - 15/09/2021'],
+  'NeoSansArabic':['خط نيو سانس العربي','Neo Sans Arabic Font'],
+  'NeoSansArabic-Bold':['خط نيو سانس العربي - عريض','Neo Sans Arabic Font - Bold'],
+  'NeoSansArabic-Light':['خط نيو سانس العربي - خفيف','Neo Sans Arabic Font - Light'],
+  'NeoSansArabic-Medium':['خط نيو سانس العربي - متوسط','Neo Sans Arabic Font - Medium'],
+  'DUBAI-MEDIUM':['خط دبي - متوسط','Dubai Font - Medium'],
+  'نموذج ورق رسمي - شركة محطات ساسكو البترولية':['نموذج ورق رسمي - شركة محطات ساسكو البترولية','Letterhead - SASCO Petrol Stations Company'],
+  'نموذج ورق رسمي - شركة إستثمارات السيارات والمعدات المحدودة':['نموذج ورق رسمي - شركة إستثمارات السيارات والمعدات المحدودة','Letterhead - Automobile & Equipment Investment Co. Ltd.'],
+  'نموذج ورق رسمي - شركة اسطول النقل':['نموذج ورق رسمي - شركة أسطول النقل','Letterhead - Ostool Alnaqil Company'],
+  'نموذج ورق رسمي - شركة نخلة':['نموذج ورق رسمي - شركة نخلة','Letterhead - Palm Company'],
+  'قالب العروض التقديمية - مجموعة ساسكو 2026':['قالب العروض التقديمية - مجموعة ساسكو 2026','Presentation Template - SASCO Group 2026'],
+  'SASCO New Employee (Updated)':['دليل الموظف الجديد - محدّث','SASCO New Employee Guide (Updated)'],
+  'نموذج العهدة':['نموذج العهدة','Custody Form'],
+  'ساسكو - حقائق وأرقام':['ساسكو - حقائق وأرقام','SASCO - Facts & Figures']
+};
+const baseName = n => n.replace(/\.[^.]+$/, '').trim();
+const showName = n => { const b = baseName(n), x = FNAMES[b]; return x ? L(x[0], x[1]) : b; };
 const mkFile = p => { const a = p.split('/'); return {p, n:a[a.length-1], dep:a[0], sub:a.slice(1,-1).join(' / '), u:F(p) + '?download=1'}; };
 const DEMO = {
   user:'',
@@ -500,7 +527,7 @@ const CATS = {
 };
 const COS = [
   {k:'ساسكو',e:'SASCO',r:/ساسكو|sasco/i}, {k:'ساتا',e:'SATA',r:/ساتا|\bsata\b/i},
-  {k:'نخلة',e:'Palm',r:/نخلة|\bpalm\b/i}, {k:'أسطول النقل',e:'Ostool Alnaqil',r:/[أا]سطول|ostool/i}
+  {k:'نخلة',e:'Palm',r:/نخلة|\bpalm\b/i}, {k:'أسطول النقل',e:'Ostool Alnaqil',r:/[أا]سطول|ostool/i}, {k:'إستثمارات السيارات والمعدات المحدودة',e:'Automobile & Equipment Investment Co. Ltd.',r:/[إا]ستثمارات السيارات/}
 ];
 const catOf = f => f.sub.split(' / ')[0];
 function coOf(f){
@@ -537,8 +564,7 @@ function route(){
   const groups = {};
   files.forEach(f => (groups[f.sub] = groups[f.sub] || []).push(f));
   const keys = Object.keys(groups).sort((a,b) => a.localeCompare(b,'ar'));
-  const nm = n => n.replace(/\.[^.]+$/, '').trim();
-  const fileRow = f => { const x = ext(f.n); return `<a class="fi" href="${esc(f.u)}" download title="${esc(tx('dlHint'))}"><span class="ext" style="background:${EXT_C[x] || '#64748b'}">${esc(x)}</span><span class="nm">${esc(nm(f.n))}</span><svg class="i dl"><use href="#dl"/></svg></a>`; };
+  const fileRow = f => { const x = ext(f.n); return `<a class="fi" href="${esc(f.u)}" download title="${esc(tx('dlHint'))}"><span class="ext" style="background:${EXT_C[x] || '#64748b'}">${esc(x)}</span><span class="nm">${esc(showName(f.n))}</span><svg class="i dl"><use href="#dl"/></svg></a>`; };
   if(cat){
     const cn = L(cat, (CATS[cat]||{}).e);
     $('#deptName').textContent = cn;
@@ -590,7 +616,7 @@ let st;
 async function doSearch(){
   const q = $('#q').value.trim(); const box = $('#results');
   if(q.length < 2){ box.classList.remove('show'); return; }
-  const local = [...DATA.links.map(x => ({t:L(x.t,x.e), u:x.u, i:x.i, k:x.t + ' ' + x.e})), ...DATA.files.map(f => { const i = DEPTS.findIndex(x => x.k === f.dep); return {t:f.n, u:fileHref(f), id:f.p, sm:L((DEPTS[i]||{}).n || f.dep, (DEPTS[i]||{}).e), i:'file', k:f.n + ' ' + f.dep}; })]
+  const local = [...DATA.links.map(x => ({t:L(x.t,x.e), u:x.u, i:x.i, k:x.t + ' ' + x.e})), ...DATA.files.map(f => { const i = DEPTS.findIndex(x => x.k === f.dep); return {t:showName(f.n), u:fileHref(f), id:f.p, sm:L((DEPTS[i]||{}).n || f.dep, (DEPTS[i]||{}).e), i:'file', k:[f.n, f.dep, ...(FNAMES[baseName(f.n)]||[])].join(' ')}; })]
     .filter(x => x.k.toLowerCase().includes(q.toLowerCase())).slice(0,6);
   let remote = [];
   if(LIVE){
