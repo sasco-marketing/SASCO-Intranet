@@ -268,9 +268,43 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .acc-logo,.cocard img{background:#fff;border-radius:18px;padding:9px}
 .soc a{background:rgba(255,255,255,.13);color:#fff}
 header.top .lang{background:linear-gradient(135deg,rgba(255,255,255,.24),rgba(255,255,255,.08));border-color:rgba(255,255,255,.38);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+
+/* ===== شاشة التحميل: عداد الوقود ===== */
+#loader{position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:#0a1c29;direction:ltr;transition:opacity .35s ease;animation:ldsafe .3s 5s forwards}
+#loader.done{opacity:0;pointer-events:none}
+#loader svg{width:min(250px,66vw);height:auto;overflow:visible;font-family:"IBM Plex Sans Arabic","Segoe UI",sans-serif}
+#loader line{stroke:rgba(255,255,255,.15);stroke-width:8.5;stroke-linecap:round;transition:stroke .12s}
+#loader line.on{stroke:#12c2bb}
+#loader line.tip{stroke:#8ff0ea}
+@keyframes ldsafe{to{opacity:0;visibility:hidden}}
 </style>
 </head>
 <body>
+<div id="loader" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100">
+  <svg viewBox="0 0 240 186" aria-hidden="true">
+    <g id="ldT"></g>
+    <g fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(106 66) scale(1.2)"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M2.5 21h13M6.5 6.5h5v4h-5zM14 12h1.5a2 2 0 0 1 2 2v2.5a1.75 1.75 0 0 0 3.5 0V9l-3.5-3.5"/></g>
+    <g fill="#fff" text-anchor="middle"><text x="14" y="124" font-size="14" font-weight="600" opacity=".85">E</text><text x="226" y="124" font-size="14" font-weight="600" opacity=".85">F</text><text id="ldP" x="120" y="138" font-size="38" font-weight="700">0%</text><text id="ldL" x="120" y="166" font-size="13" opacity=".75">LOADING</text></g>
+  </svg>
+</div>
+<script>
+(function(){
+  var N = 21, el = document.getElementById('loader'), g = document.getElementById('ldT'), s = '', ready = false, v = 0, t0 = Date.now(), last = t0;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){ el.remove(); return; }
+  try { if((localStorage.getItem('portalLang') || 'ar') === 'ar') document.getElementById('ldL').textContent = 'جارٍ التحميل'; } catch(e){ document.getElementById('ldL').textContent = 'جارٍ التحميل'; }
+  for(var i = 0; i < N; i++){ var a = (165 - i * 150 / (N - 1)) * Math.PI / 180, c = Math.cos(a), n = Math.sin(a); s += '<line x1="' + (120 + 92*c) + '" y1="' + (116 - 92*n) + '" x2="' + (120 + 106*c) + '" y2="' + (116 - 106*n) + '"/>'; }
+  g.innerHTML = s; var L = g.children;
+  document.addEventListener('DOMContentLoaded', function(){ ready = true; });
+  var tm = setInterval(function(){
+    var now = Date.now(), dt = now - last; last = now;
+    v = Math.min(ready || now - t0 > 3000 ? 100 : 90, v + dt / 8);
+    var on = Math.round(v / 100 * N);
+    for(var i = 0; i < N; i++) L[i].setAttribute('class', i < on ? (i === on - 1 && v < 100 ? 'on tip' : 'on') : '');
+    document.getElementById('ldP').textContent = Math.round(v) + '%'; el.setAttribute('aria-valuenow', Math.round(v));
+    if(v >= 100){ clearInterval(tm); setTimeout(function(){ el.className = 'done'; setTimeout(function(){ el.remove(); }, 400); }, 160); }
+  }, 16);
+})();
+</script>
 
 <!-- أيقونات -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
