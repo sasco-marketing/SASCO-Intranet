@@ -212,13 +212,12 @@ html[dir=ltr] .back svg{transform:none}
 .fi.soon:hover{border-color:var(--line);background:#fafcfd}
 .fi.soon .ext{background:#e8eef2;color:var(--ink-2)}
 .fi.soon .tag{font-size:12px;font-weight:600;color:var(--ink-2);background:#eef3f6;border-radius:999px;padding:3px 10px;flex-shrink:0;white-space:nowrap}
-.colist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,255px),1fr));gap:14px;align-items:start}
-.cocard{border:1px solid var(--line);border-radius:14px;padding:16px 12px;display:grid;gap:8px;min-width:0}
-.cohead{height:104px;display:grid;place-items:center;text-align:center}
-.cohead img{width:96px;height:96px;object-fit:contain}
-.cohead h3{margin:0;font-size:15px;line-height:1.5;color:var(--sasco-deep)}
-.cocard .fi{padding:9px 10px;gap:10px;font-size:13px}
-.cocard .ext{width:36px;height:36px;font-size:9.5px}
+.colist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:14px}
+@media (min-width:900px){.colist{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cocard{border:1px solid var(--line);border-radius:14px;padding:16px 12px;height:150px;display:grid;place-items:center;text-align:center;min-width:0;text-decoration:none;transition:border-color .15s,background .15s}
+.cocard:hover,.cocard:focus-visible{border-color:var(--sasco-teal);background:#f1fafb}
+.cocard img{width:104px;height:104px;object-fit:contain}
+.cocard h3{margin:0;font-size:15px;line-height:1.5;color:var(--sasco-deep)}
 .fempty{color:var(--ink-2);padding:24px;border:1px dashed var(--line);border-radius:12px;text-align:center}
 @media (max-width:1100px){.dtabs{grid-template-columns:repeat(3,minmax(0,1fr))}.flist{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.dtabs{grid-template-columns:repeat(2,minmax(0,1fr))}.flist{grid-template-columns:minmax(0,1fr)}#deptHero h1{font-size:26px}}
@@ -512,14 +511,13 @@ function coOf(f){
 }
 const catsIn = dep => [...new Set(DATA.files.filter(f => f.dep === dep && f.sub).map(catOf))];
 const catHref = (i,c) => `#dept-${i}/${encodeURIComponent(c)}`;
-const fileHref = f => { const i = DEPTS.findIndex(x => x.k === f.dep); return catsIn(f.dep).length > 1 && f.sub ? catHref(i, catOf(f)) : '#dept-' + i; };
-function companyCards(files, row){
-  const by = {}; files.forEach(f => { const c = coOf(f); (by[c] = by[c] || []).push(f); });
-  const rank = c => { const i = COS.findIndex(x => x.k === c); return c === '' ? 99 : i < 0 ? 50 : i; };
-  return `<div class="colist">${Object.keys(by).sort((a,b) => rank(a) - rank(b)).map(c => {
-    const co = COS.find(x => x.k === c), name = c ? L(c, co && co.e) : tx('general');
-    return `<section class="cocard"><div class="cohead">${logo(c) ? `<img src="${logo(c)}" alt="${esc(name)}" title="${esc(name)}">` : `<h3>${esc(name)}</h3>`}</div>${by[c].map(row).join('')}</section>`;
-  }).join('')}</div>`;
+const fileHref = f => { const i = DEPTS.findIndex(x => x.k === f.dep); return catsIn(f.dep).length > 1 && f.sub ? coHref(i, catOf(f), coOf(f)) : '#dept-' + i; };
+const coHref = (i,cat,co) => catHref(i,cat) + '/' + encodeURIComponent(co || '_');
+const coName = c => c ? L(c, (COS.find(x => x.k === c)||{}).e) : tx('general');
+function companyCards(files, i, cat){
+  const rank = c => { const n = COS.findIndex(x => x.k === c); return c === '' ? 99 : n < 0 ? 50 : n; };
+  const list = [...new Set(files.map(coOf))].sort((a,b) => rank(a) - rank(b));
+  return `<div class="colist">${list.map(c => `<a class="cocard" href="${esc(coHref(i,cat,c))}" title="${esc(coName(c))}">${logo(c) ? `<img src="${logo(c)}" alt="${esc(coName(c))}">` : `<h3>${esc(coName(c))}</h3>`}</a>`).join('')}</div>`;
 }
 function route(){
   const m = /^#dept-(\d+)(?:\/(.+))?$/.exec(location.hash); const dep = m && DEPTS[+m[1]];
@@ -529,7 +527,8 @@ function route(){
   $('#deptName').textContent = L(dep.n || dep.k, dep.e);
   document.title = L(dep.n || dep.k, dep.e) + ' | ' + tx('portal');
   const cats = catsIn(CUR);
-  let cat = ''; try { cat = decodeURIComponent(m[2] || ''); } catch(e){}
+  let cat = '', co = null;
+  try { const p = (m[2] || '').split('/').map(decodeURIComponent); cat = p[0]; if(p[1]) co = p[1] === '_' ? '' : p[1]; } catch(e){}
   if(!cats.includes(cat)) cat = '';
   document.querySelector('.back').href = cat ? '#dept-' + m[1] : '#';
   document.querySelector('.back span').textContent = cat ? tx('backTo') + ' ' + L(dep.n || dep.k, dep.e) : tx('back');
@@ -544,7 +543,16 @@ function route(){
     const cn = L(cat, (CATS[cat]||{}).e);
     $('#deptName').textContent = cn;
     document.title = cn + ' | ' + tx('portal');
-    $('#deptPanel').innerHTML = companyCards(files.filter(f => catOf(f) === cat), fileRow);
+    const inCat = files.filter(f => catOf(f) === cat), mine = co === null ? [] : inCat.filter(f => coOf(f) === co);
+    if(mine.length){
+      $('#deptName').textContent = cn + ' - ' + coName(co);
+      document.title = cn + ' - ' + coName(co) + ' | ' + tx('portal');
+      document.querySelector('.back').href = catHref(m[1], cat);
+      document.querySelector('.back span').textContent = tx('backTo') + ' ' + cn;
+      $('#deptPanel').innerHTML = `<div class="flist">${mine.map(fileRow).join('')}</div>`;
+      return;
+    }
+    $('#deptPanel').innerHTML = companyCards(inCat, m[1], cat);
     return;
   }
   let h = '';
