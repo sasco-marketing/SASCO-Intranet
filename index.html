@@ -280,6 +280,8 @@ header.top .lang{background:linear-gradient(135deg,rgba(255,255,255,.24),rgba(25
 #loader line.tip{stroke:#8ff0ea}
 @keyframes ldsafe{to{opacity:0;visibility:hidden}}
 #quick #deptTabs{margin:0}
+.fgrp .dtabs{margin-bottom:0}
+.fgrp+.fgrp{margin-top:22px}
 </style>
 </head>
 <body>
@@ -335,6 +337,7 @@ header.top .lang{background:linear-gradient(135deg,rgba(255,255,255,.24),rgba(25
 <symbol id="news" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h6v4H7zM15 8h2M15 12h2M7 16h10"/></symbol>
 <symbol id="image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></symbol>
 <symbol id="map" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0113 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="mapf" viewBox="0 0 24 24"><path d="M9 4L3 6.5v13.500L9 17.500l6 2.500 6-2.500V4l-6 2.500L9 4zM9 4v13.500M15 6.500V20"/></symbol>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
 <symbol id="clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
 <symbol id="dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
@@ -415,8 +418,8 @@ const logo = n => LOGOS[String(n||'').trim()] || '';
 
 /* ===== النصوص باللغتين ===== */
 const T = {
-  ar:{portal:'Intranet',navQuick:'الخدمات والملفات',navNews:'الأخبار',navDepts:'الإدارات',navFiles:'الملفات',sub:'محطتك لكل ما تحتاجه في ساسكو',searchPh:'ابحث عن نموذج، دليل، أو ملف...',searchBtn:'بحث',popular:'الأكثر بحثاً:',quick:'الخدمات والملفات',news:'آخر الأخبار',all:'عرض الكل',helpT:'تحتاج مساعدة تقنية؟',helpP:'ارفع تذكرة دعم فني وتابع حالتها خطوة بخطوة.',helpB:'بوابة الدعم الفني',companies:'شركات المجموعة',depts:'الإدارات',files:'أحدث الملفات',filesAll:'مركز الملفات',fName:'الملف',fDept:'الإدارة',fCo:'الشركة',fMod:'آخر تحديث',accounts:'حساباتنا الرسمية',site:'الموقع الإلكتروني',sp:'موقع SharePoint',internal:'للاستخدام الداخلي فقط · إدارة التسويق',demo:'عرض تجريبي: البيانات الحية تظهر عند تشغيل الصفحة داخل SharePoint',noRes:'ما لقينا نتائج. جرّب كلمة ثانية.',noNews:'لا توجد أخبار منشورة بعد.',morning:'صباح الخير',evening:'مساء الخير',hello:'مرحباً',lang:'English',noSite:'لا يوجد موقع',item:'عنصر',items:'عناصر',services:'خدمات',general:'ملفات عامة',noFiles:'لا توجد ملفات في هذه الإدارة بعد.',dlHint:'اضغط للتحميل',backTo:'الرجوع إلى',catsH:'التصنيفات',back:'الرجوع للرئيسية',soon:'قريباً',soonH:'يُضاف قريباً'},
-  en:{portal:'Intranet',navQuick:'Services & Files',navNews:'News',navDepts:'Departments',navFiles:'Files',sub:'Your station for everything you need at SASCO',searchPh:'Search for a form, guide or file...',searchBtn:'Search',popular:'Popular:',quick:'Services & Files',news:'Latest News',all:'View all',helpT:'Need IT help?',helpP:'Submit a support ticket and track it step by step.',helpB:'IT Helpdesk',companies:'Group Companies',depts:'Departments',files:'Latest Files',filesAll:'Files Center',fName:'File',fDept:'Department',fCo:'Company',fMod:'Updated',accounts:'Our Official Accounts',site:'Website',sp:'SharePoint site',internal:'Internal use only · Marketing',demo:'Demo mode: live data appears when the page runs inside SharePoint',noRes:'No results. Try another word.',noNews:'No news published yet.',morning:'Good morning',evening:'Good evening',hello:'Hello',lang:'العربية',noSite:'No website',item:'item',items:'items',services:'Services',general:'General files',noFiles:'No files in this department yet.',dlHint:'Click to download',backTo:'Back to',catsH:'Categories',back:'Back to home',soon:'Coming soon',soonH:'Coming soon'}
+  ar:{portal:'Intranet',navQuick:'الخدمات والملفات',navNews:'الأخبار',navDepts:'الإدارات',navFiles:'الملفات',sub:'محطتك لكل ما تحتاجه في ساسكو',searchPh:'ابحث عن نموذج، دليل، أو ملف...',searchBtn:'بحث',popular:'الأكثر بحثاً:',quick:'الخدمات والملفات',news:'آخر الأخبار',all:'عرض الكل',helpT:'تحتاج مساعدة تقنية؟',helpP:'ارفع تذكرة دعم فني وتابع حالتها خطوة بخطوة.',helpB:'بوابة الدعم الفني',companies:'شركات المجموعة',depts:'الإدارات',files:'أحدث الملفات',filesAll:'مركز الملفات',fName:'الملف',fDept:'الإدارة',fCo:'الشركة',fMod:'آخر تحديث',accounts:'حساباتنا الرسمية',site:'الموقع الإلكتروني',sp:'موقع SharePoint',internal:'للاستخدام الداخلي فقط · إدارة التسويق',demo:'عرض تجريبي: البيانات الحية تظهر عند تشغيل الصفحة داخل SharePoint',noRes:'ما لقينا نتائج. جرّب كلمة ثانية.',noNews:'لا توجد أخبار منشورة بعد.',morning:'صباح الخير',evening:'مساء الخير',hello:'مرحباً',lang:'English',noSite:'لا يوجد موقع',item:'عنصر',items:'عناصر',services:'خدمات',general:'ملفات عامة',noFiles:'لا توجد ملفات حالياً.',dlHint:'اضغط للتحميل',backTo:'الرجوع إلى',catsH:'قوالب',back:'الرجوع للرئيسية',soon:'قريباً',soonH:'يُضاف قريباً'},
+  en:{portal:'Intranet',navQuick:'Services & Files',navNews:'News',navDepts:'Departments',navFiles:'Files',sub:'Your station for everything you need at SASCO',searchPh:'Search for a form, guide or file...',searchBtn:'Search',popular:'Popular:',quick:'Services & Files',news:'Latest News',all:'View all',helpT:'Need IT help?',helpP:'Submit a support ticket and track it step by step.',helpB:'IT Helpdesk',companies:'Group Companies',depts:'Departments',files:'Latest Files',filesAll:'Files Center',fName:'File',fDept:'Department',fCo:'Company',fMod:'Updated',accounts:'Our Official Accounts',site:'Website',sp:'SharePoint site',internal:'Internal use only · Marketing',demo:'Demo mode: live data appears when the page runs inside SharePoint',noRes:'No results. Try another word.',noNews:'No news published yet.',morning:'Good morning',evening:'Good evening',hello:'Hello',lang:'العربية',noSite:'No website',item:'item',items:'items',services:'Services',general:'General files',noFiles:'No files yet.',dlHint:'Click to download',backTo:'Back to',catsH:'Templates',back:'Back to home',soon:'Coming soon',soonH:'Coming soon'}
 };
 let LANG = localStorage.getItem('portalLang') || 'ar';
 
@@ -425,18 +428,18 @@ const F = p => CONFIG.site + '/FilesCenter/' + encodeURI(p);
 // أسماء العرض بالعربي والإنجليزي حسب اسم الملف بدون الامتداد. اسم الملف نفسه عند التحميل ما يتغير
 const FNAMES = {
   'Brand guidelines':['دليل الهوية البصرية','Brand Guidelines'],
-  'sasco post':['بوست ساسكو','SASCO Post'],
+  'sasco post':['منشور ساسكو','SASCO Post'],
   'SATA Brand Guideline':['دليل الهوية البصرية لساتا','SATA Brand Guideline'],
   'sata -Logo':['شعار ساتا','SATA Logo'],
   'Ostool Alnaqil Brand Guidelines v5 (3)':['دليل الهوية البصرية لأسطول النقل - الإصدار 5','Ostool Alnaqil Brand Guidelines v5'],
-  'اسطول-بوست':['بوست أسطول النقل','Ostool Alnaqil Post'],
+  'اسطول-بوست':['منشور أسطول النقل','Ostool Alnaqil Post'],
   'Mini Brand Guideline':['الدليل المختصر للهوية البصرية','Mini Brand Guideline'],
   'Mini Brand Guideline Report':['تقرير الدليل المختصر للهوية البصرية','Mini Brand Guideline Report'],
   'New Identity Summary fot C-Store 15092021 copy':['ملخص الهوية الجديدة للمتاجر - 15/09/2021','New Identity Summary for C-Store - 15/09/2021'],
-  'NeoSansArabic':['خط نيو سانس العربي','Neo Sans Arabic Font'],
-  'NeoSansArabic-Bold':['خط نيو سانس العربي - عريض','Neo Sans Arabic Font - Bold'],
-  'NeoSansArabic-Light':['خط نيو سانس العربي - خفيف','Neo Sans Arabic Font - Light'],
-  'NeoSansArabic-Medium':['خط نيو سانس العربي - متوسط','Neo Sans Arabic Font - Medium'],
+  'NeoSansArabic':['خط Neo Sans العربي','Neo Sans Arabic Font'],
+  'NeoSansArabic-Bold':['خط Neo Sans العربي - عريض','Neo Sans Arabic Font - Bold'],
+  'NeoSansArabic-Light':['خط Neo Sans العربي - خفيف','Neo Sans Arabic Font - Light'],
+  'NeoSansArabic-Medium':['خط Neo Sans العربي - متوسط','Neo Sans Arabic Font - Medium'],
   'DUBAI-MEDIUM':['خط دبي - متوسط','Dubai Font - Medium'],
   'نموذج ورق رسمي - شركة محطات ساسكو البترولية':['نموذج ورق رسمي - شركة محطات ساسكو البترولية','Letterhead - SASCO Petrol Stations Company'],
   'نموذج ورق رسمي - شركة إستثمارات السيارات والمعدات المحدودة':['نموذج ورق رسمي - شركة إستثمارات السيارات والمعدات المحدودة','Letterhead - Automobile & Equipment Investment Co. Ltd.'],
@@ -454,7 +457,7 @@ const DEMO = {
   user:'',
   links:[
     {s:'quick',t:'تذكرة دعم فني',e:'IT Ticket',u:'https://helpdesk.sasco.com.sa/',i:'headset',dep:'تقنية المعلومات'},
-    {s:'quick',t:'طلب تسويقي',e:'Marketing Request',u:'https://workspace.sasco.com.sa/marketing',i:'megaphone',dep:'التسويق'},
+    {s:'quick',t:'رفع طلب إلى إدارة التسويق',e:'Submit a Request to Marketing',u:'https://workspace.sasco.com.sa/marketing',i:'megaphone',dep:'التسويق'},
     {s:'quick',t:'نموذج طلب شراء',e:'Purchase Request',u:F('المشتريات والمالية/نماذج طلب الشراء'),i:'cart'},
     {s:'quick',t:'نموذج العهدة',e:'Custody Form',u:F('المشتريات والمالية/نموذج العهدة/نموذج العهدة.xlsx')+'?web=1',i:'clipboard'},
     {s:'quick',t:'الورق الرسمي',e:'Letterheads',u:F('التسويق/الورق الرسمي'),i:'letter'},
@@ -560,26 +563,23 @@ function fmtDate(d){
   return new Date(d).toLocaleDateString(LANG === 'ar' ? 'ar-SA-u-ca-gregory' : 'en-GB', {day:'numeric', month:'long', year:'numeric'});
 }
 
+// k = اسم المجلد في SharePoint، و n = الاسم المعروض، و s = كلمات بحث إضافية
 const DEPTS = [
+  {k:'الشركات والمواقع',n:'من نحن',e:'About Us',i:'building'},
   {k:'التسويق',e:'Marketing',i:'megaphone'},
   {k:'الموارد البشرية',e:'Human Resources',i:'people'},
   {k:'المشتريات والمالية',e:'Procurement & Finance',i:'cart'},
-  {k:'الشركات والمواقع',n:'العمليات والشركات التابعة',e:'Operations & Subsidiaries',i:'building'},
   {k:'تقنية المعلومات',e:'IT',i:'laptop'},
-  {k:'الصحة والسلامة والجودة',e:'HSE & Quality',i:'hse'}
+  {k:'الصحة والسلامة والجودة',n:'الجودة والسلامة',e:'Quality & Safety',i:'hse'}
 ];
-const PENDING = [
-  {dep:'التسويق', f:'بروفايل الشركات', t:'بروفايل الشركات', e:'Company Profiles'},
-  {dep:'التسويق', f:'صور المباني والمواقع', t:'صور المباني والمواقع (تصاميم وفيديوهات)', e:'Buildings & Sites (Designs & Videos)'},
-  {dep:'التسويق', f:'المكتب الإعلامي', t:'المكتب الإعلامي: التغطيات والمشاركات الخارجية', e:'Media Office: Coverage & External Participation'},
-  {dep:'التسويق', f:'آلية رفع الطلبات', t:'آلية رفع الطلبات عبر بوابة طلبات التسويق', e:'How to Submit Requests via the Marketing Portal'},
-  {dep:'الموارد البشرية', f:'الهيكل التنظيمي', t:'الهيكل التنظيمي', e:'Org Chart'},
-  {dep:'المشتريات والمالية', f:'نماذج طلب الشراء', t:'نماذج طلب الشراء', e:'Purchase Request Forms'},
-  {dep:'الشركات والمواقع', f:'المواقع الرئيسية للشركات', t:'موقع كل شركة الرئيسي', e:'Head Office Location of Each Company'},
-  {dep:'الشركات والمواقع', f:'خريطة المحطات وفروع نخلة', t:'خريطة وقائمة مواقع المحطات وفروع نخلة', e:'Map & List of Stations and Palm Branches'},
-  {dep:'الشركات والمواقع', f:'About Us', t:'نبذة عن الشركات (ملف وورد)', e:'About Us (Word file)'},
-  {dep:'تقنية المعلومات', f:'سياسات أمن المعلومات', t:'سياسات أمن المعلومات واستخدام الذكاء الاصطناعي', e:'Information Security & AI Use Policies'}
-];
+// أقسام تظهر حتى لو ما فيها ملفات بعد
+const READY = {
+  'الشركات والمواقع':['Fact Sheet','About Us','المواقع الرئيسية للشركات','خريطة المحطات وفروع نخلة'],
+  'التسويق':['بروفايل الشركات','صور المباني والمواقع','المكتب الإعلامي'],
+  'الموارد البشرية':['الهيكل التنظيمي'],
+  'المشتريات والمالية':['نماذج طلب الشراء'],
+  'تقنية المعلومات':['سياسات أمن المعلومات']
+};
 const EXT_C = {pdf:'#d64545',doc:'#2b6cb0',docx:'#2b6cb0',xls:'#1f8a4c',xlsx:'#1f8a4c',ppt:'#d9661f',pptx:'#d9661f',ai:'#e8890c',ttf:'#6b5bd2',otf:'#6b5bd2'};
 const svcDep = x => x.dep || (/helpdesk/i.test(x.u) ? 'تقنية المعلومات' : /workspace\.sasco\.com\.sa\/marketing/i.test(x.u) ? 'التسويق' : '');
 const svcList = d => d.links.filter(x => (x.s === 'quick' || x.s === 'الوصول السريع') && !/\/FilesCenter\//i.test(x.u) && svcDep(x));
@@ -591,16 +591,18 @@ function renderDepts(){
   route();
 }
 // التصنيف = المجلد الأول داخل الإدارة، والشركة من اسم المجلد أو اسم الملف
+// a = الاسم العربي المعروض إذا اختلف عن اسم المجلد، و co = القسم مقسّم على كل الشركات
 const CATS = {
+  'Fact Sheet':{a:'حقائق وأرقام',e:'Fact Sheet',i:'chart',s:'فاكت شيت'}, 'About Us':{a:'نبذة عن الشركات',e:'Company Overviews',i:'file',co:1},
+  'المواقع الرئيسية للشركات':{e:'Head Office Locations',i:'map',co:1}, 'خريطة المحطات وفروع نخلة':{a:'خريطة وقائمة مواقع المحطات وفروع نخلة',e:'Map & List of Stations and Palm Branches',i:'mapf'},
   'الهوية البصرية':{e:'Brand Identity',i:'palette'}, 'الورق الرسمي':{e:'Letterheads',i:'letter'},
-  'قوالب العروض التقديمية':{e:'Presentation Templates',i:'slides'}, 'بروفايل الشركات':{e:'Company Profiles',i:'building'},
-  'صور المباني والمواقع':{e:'Buildings & Sites Photos',i:'image'}, 'المكتب الإعلامي':{e:'Media Office',i:'news'},
-  'آلية رفع الطلبات':{e:'How to Submit Requests',i:'megaphone'}, 'دليل الموظف الجديد':{e:'New Employee Guide',i:'book'},
-  'الهيكل التنظيمي':{e:'Org Chart',i:'org'}, 'نموذج العهدة':{e:'Custody Form',i:'clipboard'},
-  'نماذج طلب الشراء':{e:'Purchase Request Forms',i:'cart'}, 'Fact Sheet':{e:'Fact Sheet',i:'chart'},
-  'About Us':{e:'About Us',i:'file'}, 'خريطة المحطات وفروع نخلة':{e:'Stations & Palm Map',i:'map'},
-  'المواقع الرئيسية للشركات':{e:'Head Office Locations',i:'building'}, 'سياسات أمن المعلومات':{e:'Information Security Policies',i:'shield'}
+  'قوالب العروض التقديمية':{e:'Presentation Templates',i:'slides'}, 'بروفايل الشركات':{a:'الملف التعريفي للشركات',e:'Company Profiles',i:'book',co:1},
+  'صور المباني والمواقع':{e:'Buildings & Sites Photos',i:'image',s:'تصاميم فيديوهات videos designs'}, 'المكتب الإعلامي':{e:'Media Office',i:'news',s:'التغطيات والمشاركات الخارجية coverage'},
+  'دليل الموظف الجديد':{e:'New Employee Guide',i:'book'}, 'الهيكل التنظيمي':{e:'Org Chart',i:'org'},
+  'نموذج العهدة':{e:'Custody Form',i:'clipboard'}, 'نماذج طلب الشراء':{e:'Purchase Request Forms',i:'cart'},
+  'سياسات أمن المعلومات':{a:'سياسات أمن المعلومات واستخدام الذكاء الاصطناعي',e:'Information Security & AI Use Policies',i:'shield'}
 };
+const catName = c => { const x = CATS[c] || {}; return L(x.a || c, x.e); };
 const COS = [
   {k:'ساسكو',e:'SASCO',r:/ساسكو|sasco/i}, {k:'ساتا',e:'SATA',r:/ساتا|\bsata\b/i},
   {k:'نخلة',e:'Palm',r:/نخلة|\bpalm\b/i}, {k:'أسطول النقل',e:'Ostool Alnaqil',r:/[أا]سطول|ostool/i}, {k:'إستثمارات السيارات والمعدات المحدودة',e:'Automobile & Equipment Investment Co. Ltd.',r:/[إا]ستثمارات السيارات/}
@@ -612,14 +614,24 @@ function coOf(f){
   const m = /شركة\s+(.+)\.[^.]+$/.exec(f.n);
   return m ? m[1].trim() : '';
 }
-const catsIn = dep => [...new Set(DATA.files.filter(f => f.dep === dep && f.sub).map(catOf))];
+const catsIn = dep => {
+  const o = Object.keys(CATS), r = c => { const n = o.indexOf(c); return n < 0 ? 99 : n; };
+  return [...new Set([...DATA.files.filter(f => f.dep === dep && f.sub).map(catOf), ...(READY[dep] || [])])].sort((a,b) => r(a) - r(b));
+};
+const filesIn = (dep,c) => DATA.files.filter(f => f.dep === dep && f.sub && catOf(f) === c);
+// شركات القسم. مصفوفة فاضية = الملفات تظهر مباشرة بدون صفحة شركات
+function cosIn(dep, c){
+  const have = [...new Set(filesIn(dep,c).map(coOf))];
+  if((CATS[c]||{}).co) COS.forEach(x => { if(logo(x.k) && !have.includes(x.k)) have.push(x.k); });
+  if(have.length < 2 && dep !== 'التسويق') return [];
+  const rank = k => { const n = COS.findIndex(x => x.k === k); return k === '' ? 99 : n < 0 ? 50 : n; };
+  return have.sort((a,b) => rank(a) - rank(b));
+}
 const catHref = (i,c) => `#dept-${i}/${encodeURIComponent(c)}`;
-const fileHref = f => { const i = DEPTS.findIndex(x => x.k === f.dep); return catsIn(f.dep).length > 1 && f.sub ? coHref(i, catOf(f), coOf(f)) : '#dept-' + i; };
+const fileHref = f => { const i = DEPTS.findIndex(x => x.k === f.dep), c = catOf(f); return !f.sub ? '#dept-' + i : cosIn(f.dep,c).length ? coHref(i,c,coOf(f)) : catHref(i,c); };
 const coHref = (i,cat,co) => catHref(i,cat) + '/' + encodeURIComponent(co || '_');
 const coName = c => c ? L(c, (COS.find(x => x.k === c)||{}).e) : tx('general');
-function companyCards(files, i, cat){
-  const rank = c => { const n = COS.findIndex(x => x.k === c); return c === '' ? 99 : n < 0 ? 50 : n; };
-  const list = [...new Set(files.map(coOf))].sort((a,b) => rank(a) - rank(b));
+function companyCards(list, i, cat){
   return `<div class="colist">${list.map(c => `<a class="cocard" href="${esc(coHref(i,cat,c))}" title="${esc(coName(c))}">${logo(c) ? `<img src="${logo(c)}" alt="${esc(coName(c))}">` : `<h3>${esc(coName(c))}</h3>`}</a>`).join('')}</div>`;
 }
 function route(){
@@ -637,34 +649,29 @@ function route(){
   document.querySelector('.back span').textContent = cat ? tx('backTo') + ' ' + L(dep.n || dep.k, dep.e) : tx('back');
   const links = svcList(d).filter(x => svcDep(x) === CUR);
   const files = d.files.filter(f => f.dep === CUR);
-  const groups = {};
-  files.forEach(f => (groups[f.sub] = groups[f.sub] || []).push(f));
-  const keys = Object.keys(groups).sort((a,b) => a.localeCompare(b,'ar'));
   const fileRow = f => { const x = ext(f.n); return `<a class="fi" href="${esc(f.u)}" download title="${esc(tx('dlHint'))}"><span class="ext" style="background:${EXT_C[x] || '#64748b'}">${esc(x)}</span><span class="nm">${esc(showName(f.n))}</span><svg class="i dl"><use href="#dl"/></svg></a>`; };
+  const listOf = a => a.length ? `<div class="flist">${a.map(fileRow).join('')}</div>` : `<div class="fempty">${esc(tx('noFiles'))}</div>`;
   if(cat){
-    const cn = L(cat, (CATS[cat]||{}).e);
+    const cn = catName(cat), cos = cosIn(CUR,cat), inCat = filesIn(CUR,cat);
     $('#deptName').textContent = cn;
     document.title = cn + ' | ' + tx('portal');
-    const inCat = files.filter(f => catOf(f) === cat), mine = co === null ? [] : inCat.filter(f => coOf(f) === co);
-    if(mine.length){
+    if(!cos.length){ $('#deptPanel').innerHTML = listOf(inCat); return; }
+    if(co !== null && cos.includes(co)){
       $('#deptName').textContent = cn + ' - ' + coName(co);
       document.title = cn + ' - ' + coName(co) + ' | ' + tx('portal');
       document.querySelector('.back').href = catHref(m[1], cat);
       document.querySelector('.back span').textContent = tx('backTo') + ' ' + cn;
-      $('#deptPanel').innerHTML = `<div class="flist">${mine.map(fileRow).join('')}</div>`;
+      $('#deptPanel').innerHTML = listOf(inCat.filter(f => coOf(f) === co));
       return;
     }
-    $('#deptPanel').innerHTML = companyCards(inCat, m[1], cat);
+    $('#deptPanel').innerHTML = companyCards(cos, m[1], cat);
     return;
   }
   let h = '';
   if(links.length) h += `<div class="fgrp"><h3>${esc(tx('services'))}</h3><div class="flist">${links.map(x => `<a class="fi" href="${esc(x.u)}" target="_blank" rel="noopener"><span class="ext" style="background:linear-gradient(135deg,var(--sasco-blue),var(--sasco-teal))">${ic(x.i)}</span><span class="nm">${esc(L(x.t,x.e))}</span><svg class="i dl"><use href="#ext"/></svg></a>`).join('')}</div></div>`;
-  if(cats.length > 1){
-    h += `<div class="fgrp"><h3>${esc(tx('catsH'))}</h3><div class="dtabs">${cats.map(c => `<a class="dtab" href="${esc(catHref(m[1], c))}"><span class="ic">${ic((CATS[c]||{}).i || 'folder')}</span>${esc(L(c,(CATS[c]||{}).e))}</a>`).join('')}</div></div>`;
-  }
-  keys.filter(k => cats.length < 2 || !k).forEach(k => { h += `<div class="fgrp"><h3>${esc(k ? k.split(' / ').map(p => L(p,(CATS[p]||{}).e)).join(' / ') : tx('general'))}</h3><div class="flist">${groups[k].map(fileRow).join('')}</div></div>`; });
-  const soon = PENDING.filter(x => x.dep === CUR && !files.some(f => f.sub === x.f || f.sub.startsWith(x.f + ' / ')));
-  if(soon.length) h += `<div class="fgrp"><h3>${esc(tx('soonH'))}</h3><div class="flist">${soon.map(x => `<div class="fi soon"><span class="ext">${ic('clock')}</span><span class="nm">${esc(L(x.t,x.e))}</span><span class="tag">${esc(tx('soon'))}</span></div>`).join('')}</div></div>`;
+  if(cats.length) h += `<div class="fgrp">${CUR === 'التسويق' ? `<h3>${esc(tx('catsH'))}</h3>` : ''}<div class="dtabs">${cats.map(c => `<a class="dtab" href="${esc(catHref(m[1], c))}"><span class="ic">${ic((CATS[c]||{}).i || 'folder')}</span>${esc(catName(c))}</a>`).join('')}</div></div>`;
+  const loose = files.filter(f => !f.sub);
+  if(loose.length) h += `<div class="fgrp"><h3>${esc(tx('general'))}</h3>${listOf(loose)}</div>`;
   $('#deptPanel').innerHTML = h || `<div class="fempty">${esc(tx('noFiles'))}</div>`;
 }
 window.addEventListener('hashchange', () => { route(); window.scrollTo(0,0); });
@@ -693,19 +700,18 @@ let st;
 const norm = s => String(s || '').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[-_/.()]+/g,' ').replace(/\s+/g,' ').trim();
 function searchIndex(){
   const out = [], add = (t, sm, u, i, ...k) => out.push({t, sm, u, i, k:norm([t, ...k].join(' '))});
-  const catN = c => L(c, (CATS[c]||{}).e), both = c => c + ' ' + ((CATS[c]||{}).e || ''), coBoth = c => c + ' ' + ((COS.find(x => x.k === c)||{}).e || '');
+  const catN = catName, both = c => { const x = CATS[c] || {}; return [c, x.a, x.e, x.s].filter(Boolean).join(' '); }, coBoth = c => c + ' ' + ((COS.find(x => x.k === c)||{}).e || '');
   DEPTS.forEach((d,i) => {
-    const dn = L(d.n || d.k, d.e), files = DATA.files.filter(f => f.dep === d.k), cats = catsIn(d.k);
+    const dn = L(d.n || d.k, d.e), cats = catsIn(d.k);
     add(dn, '', '#dept-' + i, d.i, d.k, d.n, d.e);
-    if(cats.length > 1) cats.forEach(c => {
+    cats.forEach(c => {
       add(catN(c), dn, catHref(i,c), (CATS[c]||{}).i || 'folder', both(c));
-      [...new Set(files.filter(f => catOf(f) === c).map(coOf))].filter(Boolean).forEach(co => add(catN(c) + ' - ' + coName(co), dn, coHref(i,c,co), (CATS[c]||{}).i || 'folder', both(c), coBoth(co)));
+      cosIn(d.k,c).filter(Boolean).forEach(co => add(catN(c) + ' - ' + coName(co), dn, coHref(i,c,co), (CATS[c]||{}).i || 'folder', both(c), coBoth(co)));
     });
   });
   svcList(DATA).forEach(x => { const i = DEPTS.findIndex(d => d.k === svcDep(x)); if(i >= 0) add(L(x.t,x.e), L(DEPTS[i].n || DEPTS[i].k, DEPTS[i].e), '#dept-' + i, x.i, x.t, x.e); });
   DATA.files.forEach(f => { const d = DEPTS.find(x => x.k === f.dep); if(!d) return; const c = catOf(f), co = coOf(f);
     add(showName(f.n), [L(d.n || d.k, d.e), c && catN(c)].filter(Boolean).join(' / '), fileHref(f), 'file', f.n, ...(FNAMES[baseName(f.n)]||[]), c && both(c), co && coBoth(co)); });
-  PENDING.forEach(x => { const i = DEPTS.findIndex(d => d.k === x.dep); if(i >= 0 && !DATA.files.some(f => f.dep === x.dep && (f.sub === x.f || f.sub.startsWith(x.f + ' / ')))) add(L(x.t,x.e), L(DEPTS[i].n || DEPTS[i].k, DEPTS[i].e) + ' - ' + tx('soon'), '#dept-' + i, 'clock', x.t, x.e); });
   return out;
 }
 function doSearch(){
