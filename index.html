@@ -685,7 +685,7 @@ function companyCards(list, i, cat){
 }
 // صفحة خريطة الفروع: ملفاتها تتحمل فقط عند فتحها
 let mapClose = null, mapLibs = null;
-const addJs = u => new Promise((ok,no) => { const s = document.createElement('script'); s.src = u; s.onload = ok; s.onerror = no; document.head.append(s); });
+const addJs = u => new Promise((ok,no) => { const s = document.createElement('script'); s.src = u; s.async = false; s.onload = ok; s.onerror = no; document.head.append(s); });
 function loadMapLibs(){
   if(!mapLibs){
     const c = document.createElement('link'); c.rel = 'stylesheet'; c.href = 'maplibre-gl.css'; document.head.prepend(c);
