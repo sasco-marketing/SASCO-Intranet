@@ -301,6 +301,16 @@ header.top .lang{background:linear-gradient(135deg,rgba(255,255,255,.24),rgba(25
 .smap .maplibregl-ctrl-attrib{background:rgba(6,28,49,.72);color:rgba(255,255,255,.72);font-size:10.5px;line-height:1.6;padding:1px 8px;border-radius:0 8px 0 0}
 .smap .maplibregl-ctrl-attrib a{color:inherit}
 .smap .maplibregl-ctrl-bottom-left .maplibregl-ctrl{margin:0}
+.mapbox{position:relative}
+.brands{position:absolute;top:10px;left:10px;display:flex;gap:8px;z-index:2;direction:ltr}
+.brand{display:grid;place-items:center;height:44px;padding:0 12px;border-radius:12px;border:2px solid transparent;cursor:pointer;transition:.15s}
+.brand.b0{background:#fff}.brand.b1{background:#008c90}
+.brand img{display:block;height:30px;width:auto}.brand.b1 img{height:20px}
+.brand[aria-pressed=true]{border-color:var(--mint)}
+.brand[aria-pressed=false]{opacity:.45;filter:grayscale(1)}
+.brand:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.spop .bl{display:block;height:34px;width:auto;margin-bottom:10px;padding:5px 9px;border-radius:9px;background:#fff;box-sizing:content-box}
+.spop .bl.b1{height:20px;padding:9px 10px;background:#008c90}
 .spop .maplibregl-popup-content{background:rgba(8,40,64,.94);border:1px solid rgba(255,255,255,.28);border-radius:16px;padding:16px 18px;color:#fff;font:inherit;box-shadow:0 14px 40px rgba(0,8,24,.5)}
 .spop b{display:block;font-size:15px;line-height:1.5;margin-bottom:4px;padding-right:20px}
 .spop p{margin:0;font-size:13px;line-height:1.7;color:rgba(255,255,255,.82)}
@@ -679,7 +689,7 @@ const addJs = u => new Promise((ok,no) => { const s = document.createElement('sc
 function loadMapLibs(){
   if(!mapLibs){
     const c = document.createElement('link'); c.rel = 'stylesheet'; c.href = 'maplibre-gl.css'; document.head.prepend(c);
-    mapLibs = Promise.all(['maplibre-gl.js','stations.js?v=1','map.js?v=2'].map(addJs)).catch(e => { mapLibs = null; throw e; });
+    mapLibs = Promise.all(['maplibre-gl.js','stations.js?v=2','map.js?v=3'].map(addJs)).catch(e => { mapLibs = null; throw e; });
   }
   return mapLibs;
 }
