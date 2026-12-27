@@ -654,7 +654,7 @@ function route(){
   document.querySelector('.back span').textContent = cat ? tx('backTo') + ' ' + L(dep.n || dep.k, dep.e) : tx('back');
   const links = svcList(d).filter(x => svcDep(x) === CUR);
   const files = d.files.filter(f => f.dep === CUR);
-  const fileRow = f => { const x = ext(f.n); return `<a class="fi" href="${esc(f.u)}" download title="${esc(tx('dlHint'))}"><span class="ext" style="background:${EXT_C[x] || '#64748b'}">${esc(x)}</span><span class="nm">${esc(showName(f.n))}</span><svg class="i dl"><use href="#dl"/></svg></a>`; };
+  const fileRow = f => { const x = ext(f.n); return `<a class="fi" href="${esc(f.u)}" target="_blank" rel="noopener" title="${esc(tx('dlHint'))}"><span class="ext" style="background:${EXT_C[x] || '#64748b'}">${esc(x)}</span><span class="nm">${esc(showName(f.n))}</span><svg class="i dl"><use href="#dl"/></svg></a>`; };
   const listOf = a => a.length ? `<div class="flist">${a.map(fileRow).join('')}</div>` : `<div class="fempty">${esc(tx('noFiles'))}</div>`;
   if(cat){
     const cn = catName(cat), cos = cosIn(CUR,cat), inCat = filesIn(CUR,cat);
