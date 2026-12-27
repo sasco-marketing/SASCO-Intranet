@@ -98,7 +98,7 @@
     map.touchZoomRotate.disableRotation(); map.keyboard.disableRotation();
     map.addControl(new maplibregl.AttributionControl({compact:false}), 'bottom-left');
     map.addControl(new maplibregl.NavigationControl({showCompass:false}), 'top-right');
-    map.on('load', async () => {
+    map.once('style.load', async () => {
       const mark = await loadImg(SASCO_MARK);
       if(dead) return;
       map.addImage('pin', pin(mark,30,false), {pixelRatio:3});
