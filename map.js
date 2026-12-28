@@ -102,6 +102,8 @@
     root.querySelectorAll('.reg').forEach(b => b.onclick = () => {
       region = +b.dataset.r;
       root.querySelectorAll('.reg').forEach(x => x.setAttribute('aria-pressed', x === b));
+      const bar = b.parentElement, p = bar.getBoundingClientRect(), q = b.getBoundingClientRect();
+      bar.scrollBy({left:q.left + q.width/2 - p.left - p.width/2, behavior:'smooth'});
       refresh(true);
     });
     // الضغط على شعار يخفي محطاته أو يظهرها، ودائمًا يبقى واحد ظاهر على الأقل
