@@ -302,10 +302,10 @@ header.top .lang{background:linear-gradient(135deg,rgba(255,255,255,.24),rgba(25
 .smap .maplibregl-ctrl-attrib a{color:inherit}
 .smap .maplibregl-ctrl-bottom-left .maplibregl-ctrl{margin:0}
 .mapbox{position:relative}
-.brands{position:absolute;top:10px;left:10px;display:flex;gap:8px;z-index:2;direction:ltr}
+.brands{position:absolute;top:10px;left:10px;display:flex;flex-wrap:wrap;gap:8px;max-width:calc(100% - 66px);z-index:2;direction:ltr}
 .brand{display:grid;place-items:center;height:44px;padding:0 12px;border-radius:12px;border:2px solid transparent;cursor:pointer;transition:.15s}
-.brand.b0{background:#fff}.brand.b1{background:#008c90}
-.brand img{display:block;height:30px;width:auto}.brand.b1 img{height:20px}
+.brand.b0,.brand.b2{background:#fff}.brand.b1{background:#008c90}
+.brand img{display:block;height:30px;width:auto}.brand.b1 img{height:20px}.smap~.brands .b2 img{height:28px}
 .brand[aria-pressed=true]{border-color:var(--mint)}
 .brand[aria-pressed=false]{opacity:.45;filter:grayscale(1)}
 .brand:focus-visible{outline:2px solid #fff;outline-offset:2px}
@@ -325,7 +325,8 @@ header.top .lang{background:linear-gradient(135deg,rgba(255,255,255,.24),rgba(25
 .spop.maplibregl-popup-anchor-left .maplibregl-popup-tip{border-right-color:rgba(8,40,64,.94)}
 .spop.maplibregl-popup-anchor-right .maplibregl-popup-tip{border-left-color:rgba(8,40,64,.94)}
 @media (max-width:820px){.regs{gap:8px}.reg{font-size:13px;padding:9px 4px 8px}.reg svg{width:58px;max-width:100%;height:49px}.smap{height:62vh;min-height:380px}}
-@media (max-width:640px){.regs{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;padding:3px;margin:0 -3px 11px}.regs::-webkit-scrollbar{display:none}.reg{flex:0 0 calc((100% - 32px)/4.4);min-width:72px;white-space:nowrap;scroll-snap-align:center;font-size:12.5px}}
+@media (max-width:640px){.mapbox .brands{gap:6px}.mapbox .brand{height:38px;padding:0 7px}.mapbox .b0 img{height:25px}.mapbox .b1 img{height:16px}.smap~.brands .b2 img{height:23px}.regs{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;padding:3px;margin:0 -3px 11px}.regs::-webkit-scrollbar{display:none}.reg{flex:0 0 calc((100% - 32px)/4.4);min-width:72px;white-space:nowrap;scroll-snap-align:center;font-size:12.5px}}
+@media (max-width:374px){.mapbox .brands{gap:5px}.mapbox .brand{height:34px;padding:0 5px}.mapbox .b0 img{height:22px}.mapbox .b1 img{height:14px}.smap~.brands .b2 img{height:20px}}
 </style>
 </head>
 <body>
@@ -689,7 +690,7 @@ const addJs = u => new Promise((ok,no) => { const s = document.createElement('sc
 function loadMapLibs(){
   if(!mapLibs){
     const c = document.createElement('link'); c.rel = 'stylesheet'; c.href = 'maplibre-gl.css'; document.head.prepend(c);
-    mapLibs = Promise.all(['maplibre-gl.js','stations.js?v=2','map.js?v=4'].map(addJs)).catch(e => { mapLibs = null; throw e; });
+    mapLibs = Promise.all(['maplibre-gl.js','stations.js?v=3','map.js?v=5'].map(addJs)).catch(e => { mapLibs = null; throw e; });
   }
   return mapLibs;
 }
